@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HGJ International Private Limited — Luxury Hospitality, Kolkata</title>
+<meta name="description" content="HGJ International Private Limited — premium hospitality in New Town, Kolkata. Properties, rooms, dining, banquets and events. Integrity · Innovation · Excellence · Growth." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#0D2240;
+  --royal:#1B5FAA;
+  --sky:#57B6E8;
+  --gold:#C9A24B;
+  --ivory:#F7F4EE;
+  --ink:#202225;
+  --line:rgba(13,34,64,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.65;font-weight:300;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--navy);line-height:1.12}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:18px}
+.lead{max-width:620px;color:#4a4f57}
+section{padding:96px 0}
+.btn{display:inline-block;padding:14px 36px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);color:var(--navy);background:transparent;transition:all .35s ease;cursor:pointer}
+.btn:hover{background:var(--gold);color:#fff}
+.btn.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.solid:hover{background:var(--royal);border-color:var(--royal)}
+
+/* mountain motif */
+.peaks{display:flex;justify-content:center;gap:4px;align-items:flex-end;margin:0 auto 18px;transform-style:preserve-3d}
+.peaks span{display:block;width:0;height:0;border-style:solid}
+.peaks .p1{border-width:0 9px 14px 9px;border-color:transparent transparent var(--sky) transparent}
+.peaks .p2{border-width:0 12px 20px 12px;border-color:transparent transparent var(--royal) transparent}
+.peaks .p3{border-width:0 10px 16px 10px;border-color:transparent transparent var(--navy) transparent}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s ease,box-shadow .4s ease;padding:18px 0}
+nav.scrolled{background:rgba(247,244,238,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.navbar{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .peaks{margin:0}
+.brand-name{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.06em;color:#fff;transition:color .4s}
+.brand-sub{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-top:-2px}
+nav.scrolled .brand-name{color:var(--navy)}
+.navlinks{display:flex;gap:34px;list-style:none}
+.navlinks a{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;color:rgba(255,255,255,.85);transition:color .3s}
+nav.scrolled .navlinks a{color:var(--navy)}
+.navlinks a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;width:30px;height:22px;position:relative;z-index:110}
+.menu-btn span{position:absolute;left:0;width:100%;height:2px;background:#fff;transition:all .3s}
+nav.scrolled .menu-btn span{background:var(--navy)}
+.menu-btn span:nth-child(1){top:0}.menu-btn span:nth-child(2){top:10px}.menu-btn span:nth-child(3){top:20px}
+
+/* ============ 3D CINEMATIC HERO ============ */
+.hero{position:relative;height:100vh;min-height:660px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;perspective:1000px;background:var(--navy)}
+.hero-bg{position:absolute;inset:-8%;background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;will-change:transform;transform:translateZ(0) scale(1.1)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,64,.66) 0%,rgba(13,34,64,.4) 50%,rgba(13,34,64,.78) 100%);z-index:1}
+#particles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-content{position:relative;z-index:3;color:#fff;padding:0 24px;max-width:880px;transform-style:preserve-3d;will-change:transform}
+.hero-content .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.5vw,4.8rem);font-weight:500;margin-bottom:20px;text-shadow:0 12px 40px rgba(0,0,0,.45)}
+.hero h1 em{font-style:italic;color:#EAD7A4}
+.hero p{font-size:1.05rem;font-weight:300;letter-spacing:.04em;color:rgba(255,255,255,.88);max-width:560px;margin:0 auto 38px}
+.hero-rule{width:64px;height:1px;background:var(--gold);margin:26px auto}
+.hero-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.hero .btn{color:#fff}
+/* floating 3D logo */
+.logo3d{margin:0 auto 22px;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.logo3d .peaks{transform:scale(2)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-12px) rotateX(8deg)}}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.7);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase}
+.scroll-cue::after{content:'';display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--gold),transparent);margin:10px auto 0;animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* values strip */
+.values{background:var(--navy);padding:26px 0;position:relative;z-index:4}
+.values .wrap{display:flex;justify-content:center;flex-wrap:wrap}
+.values span{color:rgba(255,255,255,.85);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;padding:6px 28px;border-right:1px solid rgba(255,255,255,.18)}
+.values span:last-child{border-right:none}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.about-imgs{position:relative;perspective:900px}
+.about-imgs .main{width:88%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease;will-change:transform}
+.about-imgs:hover .main{transform:rotateY(-5deg) rotateX(2deg)}
+.about-imgs .float{position:absolute;width:52%;right:0;bottom:-50px;border:8px solid var(--ivory);aspect-ratio:1/1;object-fit:cover;box-shadow:0 24px 60px rgba(13,34,64,.18);transition:transform .6s ease}
+.about-imgs:hover .float{transform:translateZ(60px) translateY(-8px)}
+.stats{display:flex;gap:46px;margin-top:42px}
+.stat strong{font-family:var(--serif);font-size:2.3rem;font-weight:600;color:var(--royal);display:block;line-height:1}
+.stat em{font-style:normal;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7077}
+
+/* ============ 3D PROPERTY & ROOM CARDS ============ */
+.rooms{background:#fff}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:54px;perspective:1400px}
+.room{background:var(--ivory);overflow:hidden;transform-style:preserve-3d;transition:box-shadow .4s ease;will-change:transform;position:relative}
+.room .glare{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.room:hover .glare{opacity:1}
+.room:hover{box-shadow:0 40px 80px rgba(13,34,64,.22)}
+.room .ph{overflow:hidden;aspect-ratio:4/3;transform:translateZ(30px)}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.room:hover img{transform:scale(1.08)}
+.room-body{padding:26px 26px 30px;transform:translateZ(45px)}
+.room h3{font-size:1.45rem;margin-bottom:8px}
+.room p{font-size:.92rem;color:#555a61}
+.room .tag{display:inline-block;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,75,.5);padding:4px 12px;margin-bottom:14px}
+
+/* DINING */
+.dining{background:var(--navy);color:#fff}
+.dining h2,.dining h3{color:#fff}
+.dining .lead{color:rgba(255,255,255,.78)}
+.dine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:54px;perspective:1400px}
+.dine{position:relative;overflow:hidden;aspect-ratio:16/9;transform-style:preserve-3d;will-change:transform}
+.dine img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.dine:hover img{transform:scale(1.07)}
+.dine .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(13,34,64,.9));display:flex;flex-direction:column;justify-content:flex-end;padding:30px;transform:translateZ(40px)}
+.dine h3{font-size:1.6rem}
+.dine span{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+/* AMENITIES */
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:54px}
+.amen{background:var(--ivory);padding:42px 30px;transition:background .35s,transform .35s}
+.amen:hover{background:#fff;transform:translateY(-4px)}
+.amen .ico{font-size:1.7rem;color:var(--royal);margin-bottom:16px;display:block}
+.amen h3{font-size:1.2rem;margin-bottom:8px}
+.amen p{font-size:.88rem;color:#5b6067}
+
+/* EVENTS */
+.events{background:#fff}
+.event-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+.event-grid .ev-img{perspective:900px}
+.event-grid img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .6s ease}
+.event-grid .ev-img:hover img{transform:rotateY(6deg) rotateX(-2deg) scale(1.02)}
+.event-list{list-style:none;margin-top:26px}
+.event-list li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.event-list li::before{content:'◆';color:var(--gold);font-size:.6rem}
+
+/* CONTACT */
+.contact{background:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:54px}
+.c-card{border:1px solid var(--line);padding:36px;background:#fff}
+.c-card h3{font-size:1.25rem;margin-bottom:18px}
+.c-row{display:flex;gap:14px;margin-bottom:18px;font-size:.95rem}
+.c-row .ic{color:var(--royal);font-size:1.05rem;min-width:22px}
+.c-row a:hover{color:var(--royal)}
+.map{border:0;width:100%;height:100%;min-height:360px;filter:grayscale(35%)}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.78);padding:70px 0 0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:54px}
+.f-grid h4{font-family:var(--serif);color:#fff;font-size:1.3rem;margin-bottom:18px;font-weight:500}
+.f-grid p,.f-grid li{font-size:.9rem;line-height:1.9}
+.f-grid ul{list-style:none}
+.f-grid a:hover{color:var(--gold)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.14);padding:22px 0;font-size:.78rem;letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-bottom .vals{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.66rem}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .logo3d{animation:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:980px){
+  .room-grid{grid-template-columns:1fr 1fr}
+  .amen-grid{grid-template-columns:1fr 1fr}
+  .about-grid,.event-grid,.contact-grid{grid-template-columns:1fr;gap:46px}
+  .about-imgs .float{bottom:-30px}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  section{padding:70px 0}
+  .room-grid,.dine-grid,.amen-grid,.f-grid{grid-template-columns:1fr}
+  .navlinks{position:fixed;inset:0;background:var(--navy);flex-direction:column;align-items:center;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s ease}
+  .navlinks.open{transform:none}
+  .navlinks a{color:#fff !important;font-size:1rem}
+  .menu-btn{display:block}
+  .values span{border:none;padding:4px 14px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap navbar">
+    <a class="brand" href="#top">
+      <span class="peaks"><span class="p1"></span><span class="p2"></span><span class="p3"></span></span>
+      <span><span class="brand-name">HGJ</span><span class="brand-sub">International Pvt. Ltd.</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#rooms">Our Property</a></li>
+      <li><a href="#dining">Dining</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content" id="heroContent">
+    <div class="logo3d"><div class="peaks"><span class="p1"></span><span class="p2"></span><span class="p3"></span></div></div>
+    <p class="eyebrow">New Town · Kolkata</p>
+    <h1>Where Hospitality<br/>Meets <em>Distinction</em></h1>
+    <div class="hero-rule"></div>
+    <p>HGJ International Private Limited — a premium hospitality experience in the heart of Kolkata's most modern district.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="#rooms">Discover Our Property</a>
+      <a class="btn" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<div class="values">
+  <div class="wrap">
+    <span>Integrity</span><span>Innovation</span><span>Excellence</span><span>Growth</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-imgs reveal">
+      <img class="main" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=900&auto=format&fit=crop" alt="Hotel lobby interior" loading="lazy"/>
+      <img class="float" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=600&auto=format&fit=crop" alt="Hotel suite detail" loading="lazy"/>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2>A Standard of Hospitality<br/>Built on Four Pillars</h2>
+      <p class="lead">Located at Astra Tower in New Town — Kolkata's fastest-growing business and lifestyle district — HGJ International Private Limited brings together refined accommodation, curated dining, and seamless service. Every detail of the guest experience is shaped by the values on our crest: integrity, innovation, excellence, and growth.</p>
+      <div class="stats">
+        <div class="stat"><strong>40+</strong><em>Rooms &amp; Suites</em></div>
+        <div class="stat"><strong>24/7</strong><em>Guest Services</em></div>
+        <div class="stat"><strong>3</strong><em>Dining Venues</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="peaks"><span class="p1"></span><span class="p2"></span><span class="p3"></span></div>
+      <p class="eyebrow">Our Property</p>
+      <h2>Rooms &amp; Suites</h2>
+      <p class="lead" style="margin:0 auto">Quiet luxury, considered design, and views over New Town's skyline.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room reveal tilt">
+        <div class="glare"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=800&auto=format&fit=crop" alt="Deluxe Room" loading="lazy"/></div>
+        <div class="room-body">
+          <span class="tag">Signature Comfort</span>
+          <h3>Deluxe Room</h3>
+          <p>Elegant comfort with a king bed, a dedicated workspace, and sweeping city views — designed for restful, effortless stays.</p>
+        </div>
+      </article>
+      <article class="room reveal tilt">
+        <div class="glare"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800&auto=format&fit=crop" alt="Executive Suite" loading="lazy"/></div>
+        <div class="room-body">
+          <span class="tag">Extended Living</span>
+          <h3>Executive Suite</h3>
+          <p>A separate living area, refined interiors, and premium amenities — space that adapts to both work and leisure.</p>
+        </div>
+      </article>
+      <article class="room reveal tilt">
+        <div class="glare"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?q=80&w=800&auto=format&fit=crop" alt="Presidential Suite" loading="lazy"/></div>
+        <div class="room-body">
+          <span class="tag">The Crown Residence</span>
+          <h3>Presidential Suite</h3>
+          <p>Our signature residence — panoramic skyline views, private dining, and dedicated butler service.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dining" id="dining">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Culinary</p>
+      <h2>Dining at HGJ</h2>
+      <p class="lead">From Bengali heritage cuisine to global flavours — our kitchens celebrate both Kolkata's culinary soul and the world's finest tables.</p>
+    </div>
+    <div class="dine-grid">
+      <div class="dine reveal tilt">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1000&auto=format&fit=crop" alt="Fine dining restaurant" loading="lazy"/>
+        <div class="overlay"><span>Signature Restaurant</span><h3>The Astra Dining Room</h3></div>
+      </div>
+      <div class="dine reveal tilt">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=1000&auto=format&fit=crop" alt="Lounge and bar" loading="lazy"/>
+        <div class="overlay"><span>Lounge &amp; Bar</span><h3>The Summit Lounge</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="peaks"><span class="p1"></span><span class="p2"></span><span class="p3"></span></div>
+      <p class="eyebrow">Facilities</p>
+      <h2>Amenities &amp; Services</h2>
+    </div>
+    <div class="amen-grid">
+      <div class="amen reveal"><span class="ico">✦</span><h3>Concierge</h3><p>Round-the-clock assistance for travel, tours, and every request.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Fitness Centre</h3><p>Modern equipment with personal training on request.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Business Lounge</h3><p>High-speed Wi-Fi, meeting rooms, and printing services.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Airport Transfers</h3><p>Chauffeured pickup from NSCBI Airport, just 15 minutes away.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Spa &amp; Wellness</h3><p>Restorative therapies and treatments by appointment.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>In-Room Dining</h3><p>The full kitchen, available to your door at any hour.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Laundry &amp; Valet</h3><p>Same-day pressing and garment care.</p></div>
+      <div class="amen reveal"><span class="ico">✦</span><h3>Secure Parking</h3><p>Covered parking with valet service for all guests.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap event-grid">
+    <div class="ev-img reveal"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=900&auto=format&fit=crop" alt="Banquet hall set for an event" loading="lazy"/></div>
+    <div class="reveal">
+      <p class="eyebrow">Celebrations &amp; Conferences</p>
+      <h2>Events &amp; Banquets</h2>
+      <p class="lead">Our banquet spaces host everything from intimate gatherings to grand Kolkata weddings, with dedicated planners handling every detail.</p>
+      <ul class="event-list">
+        <li>Weddings &amp; receptions for up to 300 guests</li>
+        <li>Corporate conferences with full A/V support</li>
+        <li>Private dining &amp; celebration suites</li>
+        <li>Customised catering by our culinary team</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="peaks"><span class="p1"></span><span class="p2"></span><span class="p3"></span></div>
+      <p class="eyebrow">Enquiries</p>
+      <h2>Contact Us</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card reveal">
+        <h3>HGJ International Private Limited</h3>
+        <div class="c-row"><span class="ic">📍</span><span>Unit No. ANO 405, North Tower, 4th Floor,<br/>Astra Tower, Rajarhat Main Road AA II,<br/>New Town, Kolkata, West Bengal, India – 700136</span></div>
+        <div class="c-row"><span class="ic">✆</span><a href="tel:+913345380149">+91 33 4538 0149</a></div>
+        <div class="c-row"><span class="ic">✉</span><a href="mailto:info@hgjinternational.com">info@hgjinternational.com</a></div>
+        <div class="c-row"><span class="ic">🌐</span><a href="https://www.hgjinternational.com">www.hgjinternational.com</a></div>
+      </div>
+      <div class="reveal">
+        <iframe class="map" title="Map — Astra Tower, New Town, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Astra+Tower,+Action+Area+IIC,+New+Town,+Kolkata,+West+Bengal+700136&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>HGJ International</h4>
+        <p>Premium hospitality in New Town, Kolkata — guided by integrity, innovation, excellence, and growth.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#rooms">Our Property</a></li>
+          <li><a href="#dining">Dining</a></li>
+          <li><a href="#events">Events &amp; Banquets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="tel:+913345380149">+91 33 4538 0149</a></li>
+          <li><a href="mailto:info@hgjinternational.com">info@hgjinternational.com</a></li>
+          <li>New Town, Kolkata – 700136</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 HGJ International Private Limited. All rights reserved.</span>
+      <span class="vals">Integrity · Innovation · Excellence · Growth</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const links=document.getElementById('navlinks');
+document.getElementById('menuBtn').addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+if(!reduceMotion){
+
+/* 3D parallax hero — background and content move on separate depth planes */
+const heroBg=document.getElementById('heroBg'),heroContent=document.getElementById('heroContent');
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  heroBg.style.transform=`scale(1.12) translate(${x*-22}px,${y*-14}px)`;
+  heroContent.style.transform=`rotateY(${x*5}deg) rotateX(${y*-5}deg) translateZ(20px)`;
+});
+hero.addEventListener('pointerleave',()=>{
+  heroBg.style.transform='scale(1.1)';
+  heroContent.style.transform='none';
+});
+addEventListener('scroll',()=>{
+  const y=Math.min(scrollY,innerHeight);
+  heroBg.style.transform=`scale(1.12) translateY(${y*.25}px)`;
+  heroContent.style.opacity=1-y/(innerHeight*.85);
+  heroContent.style.transform=`translateY(${y*.12}px)`;
+},{passive:true});
+
+/* floating golden particle field (depth-sorted for a 3D feel) */
+const cv=document.getElementById('particles'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+  pts=Array.from({length:Math.min(90,W/14)},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    z:Math.random()*1+.2,           // depth 0.2–1.2
+    s:Math.random()*1.6+.4,
+    vy:-(Math.random()*.3+.08),
+    vx:(Math.random()-.5)*.12,
+    tw:Math.random()*Math.PI*2
+  }));
+}
+resize();addEventListener('resize',resize);
+(function draw(t){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    p.y+=p.vy*p.z; p.x+=p.vx*p.z; p.tw+=.02;
+    if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+    const a=(.18+.5*Math.abs(Math.sin(p.tw)))*p.z;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.s*p.z,0,Math.PI*2);
+    ctx.fillStyle=`rgba(234,215,164,${a})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* 3D tilt cards with light glare */
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    card.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(y-.5)*-12}deg) translateZ(8px)`;
+    card.style.setProperty('--mx',(x*100)+'%');
+    card.style.setProperty('--my',(y*100)+'%');
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform='none'});
+});
+
+}
+</script>
+</body>
+</html>
